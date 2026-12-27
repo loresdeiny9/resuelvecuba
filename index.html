@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directorio Cuba — Oficios y Servicios</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --blue: #3b82f6;
+      --gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      padding: 20px 16px 16px;
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .btn-add {
+      background-color: var(--blue);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background-color: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 18px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .count-text {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.featured {
+      border-color: var(--gold);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .business-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-verified {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .badge-cat {
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .desc {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+    }
+
+    /* Modal de registro */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background-color: var(--blue);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="logo">Resuelve<span>Cuba</span></div>
+      <button class="btn-add" onclick="openModal()">+ Anunciar negocio</button>
+    </div>
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Buscar mecánico, plomero, barbero..." oninput="renderList()" />
+      <div class="filter-row">
+        <select id="municipioFilter" onchange="renderList()">
+          <option value="">Todos los municipios</option>
+          <option value="Playa">Playa</option>
+          <option value="Centro Habana">Centro Habana</option>
+          <option value="Vedado">Vedado</option>
+          <option value="Diez de Octubre">Diez de Octubre</option>
+          <option value="Marianao">Marianao</option>
+        </select>
+        <select id="categoriaFilter" onchange="renderList()">
+          <option value="">Todas las categorías</option>
+          <option value="Mecánica">Mecánica</option>
+          <option value="Plomería">Plomería</option>
+          <option value="Electricidad">Electricidad</option>
+          <option value="Refrigeración">Refrigeración</option>
+          <option value="Barbería / Belleza">Barbería / Belleza</option>
+          <option value="Taxis / Transporte">Taxis / Transporte</option>
+          <option value="Celulares / PC">Celulares / PC</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="count-text" id="countText"></div>
+    <div id="listContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+  </main>
+
+  <!-- Modal para registrar un negocio -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Publicar mi servicio</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <input type="text" id="regNombre" placeholder="Nombre del negocio o tuyo" />
+      <select id="regCat">
+        <option value="Mecánica">Mecánica</option>
+        <option value="Plomería">Plomería</option>
+        <option value="Electricidad">Electricidad</option>
+        <option value="Refrigeración">Refrigeración</option>
+        <option value="Barbería / Belleza">Barbería / Belleza</option>
+        <option value="Taxis / Transporte">Taxis / Transporte</option>
+        <option value="Celulares / PC">Celulares / PC</option>
+      </select>
+      <select id="regMun">
+        <option value="Playa">Playa</option>
+        <option value="Centro Habana">Centro Habana</option>
+        <option value="Vedado">Vedado</option>
+        <option value="Diez de Octubre">Diez de Octubre</option>
+        <option value="Marianao">Marianao</option>
+      </select>
+      <input type="text" id="regTel" placeholder="WhatsApp (ej: 5351234567)" />
+      <textarea id="regDesc" rows="3" placeholder="¿Qué servicios ofreces? ¿Trabajas a domicilio?"></textarea>
+      <button class="btn-submit" onclick="submitBusiness()">Guardar y ver en la lista</button>
+    </div>
+  </div>
+
+  <script>
+    // Datos de ejemplo para probar la app (luego los conectamos a Supabase)
+    const initialData = [
+      {
+        nombre: "Taller El Rápido",
+        categoria: "Mecánica",
+        municipio: "Playa",
+        barrio: "Buenavista",
+        desc: "Mecánica ligera, cambio de aceite, frenos y ponchera. Atención rápida.",
+        horario: "8:00 AM - 6:00 PM",
+        domicilio: true,
+        telefono: "5350000001",
+        verificado: true
+      },
+      {
+        nombre: "Plomería y Agua 24h",
+        categoria: "Plomería",
+        municipio: "Centro Habana",
+        barrio: "Cayo Hueso",
+        desc: "Instalación de turbinas, destupiciones y salideros en todo el municipio.",
+        horario: "24 horas",
+        domicilio: true,
+        telefono: "5350000002",
+        verificado: true
+      },
+      {
+        nombre: "Frío Express",
+        categoria: "Refrigeración",
+        municipio: "Vedado",
+        barrio: "Calle 23 y L",
+        desc: "Reparación de splits, refrigeradores y mantenimiento de aires acondicionados.",
+        horario: "9:00 AM - 5:00 PM",
+        domicilio: true,
+        telefono: "5350000003",
+        verificado: false
+      },
+      {
+        nombre: "Barbería La Esquina",
+        categoria: "Barbería / Belleza",
+        municipio: "Diez de Octubre",
+        barrio: "Víbora",
+        desc: "Cortes clásicos, degradados, barba y cejas. Se atiende por cita.",
+        horario: "10:00 AM - 8:00 PM",
+        domicilio: false,
+        telefono: "5350000004",
+        verificado: false
+      }
+    ];
+
+    let businesses = JSON.parse(localStorage.getItem("resuelvecuba_data")) || initialData;
+
+    function renderList() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const mun = document.getElementById("municipioFilter").value;
+      const cat = document.getElementById("categoriaFilter").value;
+
+      const filtered = businesses
+        .filter(b => {
+          const matchText =
+            b.nombre.toLowerCase().includes(search) ||
+            b.desc.toLowerCase().includes(search) ||
+            b.categoria.toLowerCase().includes(search);
+          const matchMun = !mun || b.municipio === mun;
+          const matchCat = !cat || b.categoria === cat;
+          return matchText && matchMun && matchCat;
+        })
+        // Los verificados siempre salen primero
+        .sort((a, b) => (b.verificado === true) - (a.verificado === true));
+
+      document.getElementById("countText").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "servicio encontrado" : "servicios encontrados"}`;
+
+      const container = document.getElementById("listContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty">No se encontraron servicios con esos filtros.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(b => {
+        const waMsg = encodeURIComponent(`Hola ${b.nombre}, te encontré en ResuelveCuba y necesito info sobre tus servicios de ${b.categoria}.`);
+        return `
+          <div class="card ${b.verificado ? "featured" : ""}">
+            <div class="card-header">
+              <div>
+                <div class="business-name">${b.nombre}</div>
+                <span class="badge badge-cat">${b.categoria}</span>
+              </div>
+              ${b.verificado ? `<span class="badge badge-verified">★ Verificado</span>` : ""}
+            </div>
+            <div class="desc">${b.desc}</div>
+            <div class="meta">
+              <span>📍 ${b.municipio}${b.barrio ? " · " + b.barrio : ""}</span>
+              <span>🕒 ${b.horario || "Consultar"}</span>
+              ${b.domicilio ? `<span>🛵 A domicilio</span>` : ""}
+            </div>
+            <a class="btn-wa" href="https://wa.me/${b.telefono}?text=${waMsg}" target="_blank" rel="noopener">
+              💬 Escribir por WhatsApp
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal() {
+      document.getElementById("modalBg").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modalBg").style.display = "none";
+    }
+
+    function submitBusiness() {
+      const nombre = document.getElementById("regNombre").value.trim();
+      const categoria = document.getElementById("regCat").value;
+      const municipio = document.getElementById("regMun").value;
+      const telefono = document.getElementById("regTel").value.replace(/\D/g, "");
+      const desc = document.getElementById("regDesc").value.trim();
+
+      if (!nombre || !telefono || !desc) {
+        alert("Completa al menos nombre, WhatsApp y descripción.");
+        return;
+      }
+
+      businesses.unshift({
+        nombre,
+        categoria,
+        municipio,
+        barrio: "",
+        desc,
+        horario: "A coordinar",
+        domicilio: true,
+        telefono,
+        verificado: false
+      });
+
+      localStorage.setItem("resuelvecuba_data", JSON.stringify(businesses));
+      closeModal();
+      renderList();
+
+      document.getElementById("regNombre").value = "";
+      document.getElementById("regTel").value = "";
+      document.getElementById("regDesc").value = "";
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
