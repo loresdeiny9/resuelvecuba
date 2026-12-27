@@ -1,0 +1,22 @@
+{
+  "name": "ResuelveCuba - Oficios y Servicios",
+  "short_name": "ResuelveCuba",
+  "description": "Directorio de oficios, negocios y servicios en Cuba con contacto directo por WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/22c55e/052e16.png?text=RC",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/22c55e/052e16.png?text=RC",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
